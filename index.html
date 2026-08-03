@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ejemplos de jerarquía, formularios, estados y accesibilidad."
+    />
+    <title>Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <span class="brand-mark" aria-hidden="true">J</span>
+       Javier Arango
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#principios">Principios</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#formulario">Formulario</a>
+      </nav>
+      <button class="theme-button" id="themeButton" type="button" aria-pressed="false">
+        <span aria-hidden="true">◐</span> Contraste
+      </button>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow">Demostracion basica de html</p>
+          <h1>Portafolio elaborado con html y css</h1>
+          <p class="hero-text">
+            Una demostración práctica.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#componentes">Ver demostraciones</a>
+            <a class="button button-secondary" href="#principios">Conocer el proceso</a>
+          </div>
+          <p class="helper-text">Sin registro</p>
+        </div>
+
+        <aside class="preview-card" aria-label="Resumen de experiencia">
+          <div class="preview-top">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Experiencia activa</span>
+            <span class="score">92/100</span>
+          </div>
+          <div class="metric">
+            <div><strong>Claridad</strong><span>Barra de estado</span></div>
+            <span class="metric-value">Alta</span>
+          </div>
+          <div class="progress" aria-label="Claridad: 92 por ciento">
+            <span style="width: 92%"></span>
+          </div>
+          <div class="mini-grid">
+            <div><span>Acciones</span><strong>3</strong></div>
+            <div><span>Errores</span><strong>0</strong></div>
+            <div><span>Pasos</span><strong>2</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="principios">
+        <div class="section-heading">
+          <p class="eyebrow">01 · Fundamentos</p>
+          <h2>Decisiones de diseño con intención</h2>
+          <p>Cada elemento tiene una función comprensible para la persona usuaria.</p>
+        </div>
+        <div class="principles-grid">
+          <article class="principle-card">
+            <span class="card-number">01</span>
+            <h3>Jerarquía</h3>
+            <p>Tamaño, color y espacio indican qué leer y qué hacer primero.</p>
+          </article>
+          <article class="principle-card">
+            <span class="card-number">02</span>
+            <h3>Consistencia</h3>
+            <p>Los mismos patrones reducen el esfuerzo de aprendizaje.</p>
+          </article>
+          <article class="principle-card">
+            <span class="card-number">03</span>
+            <h3>Feedback</h3>
+            <p>El sistema confirma cada acción y explica cómo corregir errores.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section tinted" id="componentes">
+        <div class="section-heading">
+          <p class="eyebrow">02 · Interacción</p>
+          <h2>Componentes que comunican su estado</h2>
+          <p>Prueba los controles para observar respuestas inmediatas y predecibles.</p>
+        </div>
+
+        <div class="demo-grid">
+          <article class="demo-card">
+            <div class="demo-label"><span>Botones</span><code>Estados</code></div>
+            <h3>Una acción principal por contexto</h3>
+            <p>El énfasis visual ayuda a decidir sin eliminar alternativas.</p>
+            <div class="button-row">
+              <button class="button button-primary" id="saveButton" type="button">Guardar cambios</button>
+              <button class="button button-secondary" type="button">Cancelar</button>
+              <button class="button button-secondary" type="button" disabled>No disponible</button>
+            </div>
+            <p class="inline-message" id="saveMessage" role="status" aria-live="polite"></p>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-label"><span>Preferencias</span><code>Control</code></div>
+            <h3>Elecciones visibles</h3>
+            <p>El texto explica el resultado antes de cambiar una opción.</p>
+            <label class="switch-row">
+              <span><strong>Notificaciones</strong><small>Recibir novedades importantes</small></span>
+              <input id="notificationToggle" type="checkbox" role="switch" checked />
+            </label>
+            <p class="inline-message" id="toggleMessage" role="status" aria-live="polite">
+              Las notificaciones están activas.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section form-section" id="formulario">
+        <div class="section-heading">
+          <p class="eyebrow">03 · Prevención de errores</p>
+          <h2>Un formulario que ayuda a completarlo</h2>
+          <p>Etiquetas persistentes, instrucciones breves y validación en contexto.</p>
+        </div>
+
+        <form class="contact-form" id="demoForm" novalidate>
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Ej. Ana López" required />
+            <small>Escribe al menos 2 caracteres.</small>
+            <p class="error" id="nameError"></p>
+          </div>
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="ana@ejemplo.com" required />
+            <small>No compartiremos tu correo.</small>
+            <p class="error" id="emailError"></p>
+          </div>
+          <button class="button button-primary submit-button" type="submit">Enviar demostración</button>
+          <div class="success-message" id="formSuccess" role="status" aria-live="polite" hidden>
+            <span aria-hidden="true">✓</span>
+            <div><strong>Formulario enviado</strong><p>La acción terminó correctamente.</p></div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p> Demostración educativa de HTML, CSS y JavaScript.</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </footer>
+  </body>
+</html>
